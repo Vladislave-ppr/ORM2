@@ -1,0 +1,14 @@
+{% extends "school/base.html" %}
+{% block content %}
+  <h2>{{ student.name }}</h2>
+  <p>Age: {{ student.age|default:'—' }}</p>
+  <h3>Teachers</h3>
+  <ul>
+    {% for teacher in student.teachers.all %}
+      <li>{{ teacher.name }}{% if teacher.subject %} — {{ teacher.subject }}{% endif %}</li>
+    {% empty %}
+      <li>No teachers assigned.</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'school:student_list' %}">Back to list</a></p>
+{% endblock %}

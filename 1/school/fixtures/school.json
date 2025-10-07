@@ -1,0 +1,61 @@
+[
+  {
+    "model": "school.teacher",
+    "pk": 1,
+    "fields": {
+      "name": "Ivan Ivanov",
+      "subject": "Mathematics"
+    }
+  },
+  {
+    "model": "school.teacher",
+    "pk": 2,
+    "fields": {
+      "name": "Anna Petrova",
+      "subject": "History"
+    }
+  },
+  {
+    "model": "school.teacher",
+    "pk": 3,
+    "fields": {
+      "name": "Sergey Sidorov",
+      "subject": "Physics"
+    }
+  },
+  {
+    "model": "school.student",
+    "pk": 1,
+    "fields": {
+      "name": "Petr",
+      "age": 14,
+      "teachers": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "model": "school.student",
+    "pk": 2,
+    "fields": {
+      "name": "Olga",
+      "age": 15,
+      "teachers": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "school.student",
+    "pk": 3,
+    "fields": {
+      "name": "Masha",
+      "age": 13,
+      "teachers": [
+        3,
+        1
+      ]
+    }
+  }
+]

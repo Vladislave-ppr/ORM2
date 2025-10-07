@@ -1,0 +1,22 @@
+{% extends "school/base.html" %}
+{% block content %}
+  <h2>Teachers</h2>
+  {% for teacher in teachers %}
+    <div class="card">
+      <h3>{{ teacher.name }}</h3>
+      <p>Subject: {{ teacher.subject|default:'—' }}</p>
+      <p>Students:</p>
+      <ul>
+        {% if teacher.students.all %}
+          {% for student in teacher.students.all %}
+            <li>{{ student.name }}</li>
+          {% endfor %}
+        {% else %}
+          <li>No students.</li>
+        {% endif %}
+      </ul>
+    </div>
+  {% empty %}
+    <p>No teachers yet.</p>
+  {% endfor %}
+{% endblock %}

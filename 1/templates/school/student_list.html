@@ -1,0 +1,22 @@
+{% extends "school/base.html" %}
+{% block content %}
+  <h2>Students</h2>
+  {% for student in students %}
+    <div class="card">
+      <h3><a href="{{ student.get_absolute_url }}">{{ student.name }}</a></h3>
+      <p>Age: {{ student.age|default:"—" }}</p>
+      <p>Teachers:</p>
+      <ul>
+        {% if student.teachers.all %}
+          {% for teacher in student.teachers.all %}
+            <li>{{ teacher.name }}{% if teacher.subject %} — {{ teacher.subject }}{% endif %}</li>
+          {% endfor %}
+        {% else %}
+          <li>No teachers assigned.</li>
+        {% endif %}
+      </ul>
+    </div>
+  {% empty %}
+    <p>No students yet.</p>
+  {% endfor %}
+{% endblock %}
